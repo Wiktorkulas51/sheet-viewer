@@ -5,7 +5,7 @@ import os from 'node:os';
 import { randomBytes } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readDocument, saveCsv, versionOf } from './files.mjs';
+import { readDocument, saveCsv, exportCsv, versionOf } from './files.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(process.env.LOCALAPPDATA || os.homedir(), 'sheet-viewer');
@@ -21,7 +21,7 @@ const assets = {
 };
 const detached = (exe, args) => spawn(exe, args, { detached: true, stdio: 'ignore' }).unref();
 
-export function startServer(file, { backupDir = path.join(dataDir, 'backups'), onIdle = () => {}, idleMs = 4000 } = {}) {
+export function startServer(file, { backupDir = path.join(dataDir, 'backups'), onIdle = () => {}, openFile = (f) => spawn(process.execPath, [fileURLToPath(import.meta.url), f], { detached: true, stdio: 'ignore', windowsHide: true }).unref(), idleMs = 4000 } = {}) {
   const token = randomBytes(24).toString('hex');
   const clients = new Set();
   const state = { backedUp: false };
@@ -65,6 +65,12 @@ export function startServer(file, { backupDir = path.join(dataDir, 'backups'), o
         if (!/\.(csv|tsv|txt)$/i.test(file)) return json(res, 405, { error: 'Ten typ pliku jest tylko do odczytu.' });
         version = await saveCsv(file, await readBody(req), backupDir, state);
         return json(res, 200, { version });
+      }
+      if (req.method === 'POST' && url.pathname === '/api/export') {
+        const { text, sheet } = await readBody(req);
+        const target = await exportCsv(file, text, sheet);
+        openFile(target);
+        return json(res, 200, { name: path.basename(target) });
       }
       if (req.method === 'POST' && url.pathname === '/api/onlyoffice') { detached(ONLYOFFICE, [file]); return json(res, 200, {}); }
       if (req.method === 'POST' && url.pathname === '/api/link') {

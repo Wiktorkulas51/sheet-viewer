@@ -3,7 +3,7 @@
 :root {
   color-scheme: dark;
   --sheet: #1d1f1b; --chrome: #272924; --raised: #34372f; --line: #32352e;
-  --ink: #e9e7dc; --ink-soft: #a9a899; --marker: #e9b949; --marker-wash: #39341f; --alert: #f0927a;
+  --ink: #e9e7dc; --ink-soft: #a9a899; --marker: #e9b949; --marker-wash: #39341f; --marker-area: #4a4226; --alert: #f0927a;
   --row: 30px;
 }
 * { box-sizing: border-box; margin: 0; }
@@ -49,6 +49,7 @@ h1 { font-size: 19px; font-weight: 650; line-height: 1.2; overflow: hidden; text
 .row.on { background: var(--marker-wash); }
 .row.on .gutter, .col.on { color: var(--marker); }
 .cell.hit { color: var(--marker); }
+.cell.in { background: var(--marker-area); }
 .cell.at { outline: 2px solid var(--marker); outline-offset: -2px; background: var(--sheet); }
 .sort { display: inline-block; width: 0; height: 0; margin-left: 7px; vertical-align: 2px; border: 4px solid transparent; border-bottom-color: var(--marker); border-top: 0; }
 .sort.down { border-bottom: 0; border-top: 6px solid var(--marker); }

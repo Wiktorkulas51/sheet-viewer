@@ -82,3 +82,14 @@ export async function saveCsv(file, { text, encoding, version }, backupDir, stat
   await fs.writeFile(file, next);
   return versionOf(next);
 }
+
+// Never overwrites: a taken name gets the next free number.
+export async function exportCsv(source, text, sheet) {
+  const suffix = sheet ? ` - ${sheet.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_')}` : '';
+  const base = path.join(path.dirname(source), path.parse(source).name + suffix);
+  for (let i = 1; i < 1000; i++) {
+    const target = i === 1 ? `${base}.csv` : `${base} (${i}).csv`;
+    try { await fs.writeFile(target, encode(text, 'utf-8-bom'), { flag: 'wx' }); return target; } catch (error) { if (error.code !== 'EEXIST') throw error; }
+  }
+  throw new Error('Nie udało się znaleźć wolnej nazwy pliku.');
+}
