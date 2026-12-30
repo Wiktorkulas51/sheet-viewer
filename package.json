@@ -1,0 +1,12 @@
+{
+  "name": "sheet-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local CSV editor and read-only Excel viewer opened by double click",
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.2.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}

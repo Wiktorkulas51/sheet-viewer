@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Arkusz</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1 id="name"></h1>
+    <span id="status" role="status"></span>
+    <label class="search">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+      <input id="search" type="search" placeholder="Szukaj (Ctrl+F)" aria-label="Szukaj" spellcheck="false">
+    </label>
+    <span id="count"></span>
+    <div class="actions">
+      <button id="header-toggle" aria-pressed="false">Nagłówek</button>
+      <button id="add-row" hidden>Dodaj wiersz</button>
+      <button id="delete-row" hidden>Usuń wiersz</button>
+      <button id="onlyoffice" hidden>Otwórz w OnlyOffice</button>
+      <button id="help-open">Jak to działa?</button>
+    </div>
+  </header>
+  <div class="value">
+    <output id="address"></output>
+    <div id="value" tabindex="-1"></div>
+    <button id="link" hidden>Otwórz link</button>
+  </div>
+  <div id="notice" role="alert" hidden><span></span><button id="reload">Wczytaj z dysku</button></div>
+  <main id="grid" tabindex="0" role="grid" aria-label="Arkusz">
+    <div id="sizer"><div id="head" role="row"></div><div id="rows"></div></div>
+  </main>
+  <p id="empty" hidden></p>
+  <nav id="sheets" hidden aria-label="Arkusze"></nav>
+  <dialog id="help">
+    <h2>Jak to działa?</h2>
+    <dl>
+      <dt>Edycja CSV</dt><dd>Kliknij komórkę dwa razy albo zacznij pisać. Enter zatwierdza, Esc anuluje, Shift+Enter dodaje linię.</dd>
+      <dt>Zapis</dt><dd>Każda zmiana zapisuje się od razu. Ctrl+Z cofa. Przed pierwszą zmianą powstaje kopia pliku.</dd>
+      <dt>Sortowanie</dt><dd>Kliknij nagłówek kolumny. Kolejność w pliku się nie zmienia.</dd>
+      <dt>Szerokość kolumny</dt><dd>Przeciągnij krawędź nagłówka.</dd>
+      <dt>Excel</dt><dd>Tylko do odczytu. Do zmian użyj przycisku „Otwórz w OnlyOffice”.</dd>
+    </dl>
+    <form method="dialog"><button>Zamknij</button></form>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
